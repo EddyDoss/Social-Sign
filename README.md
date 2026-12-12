@@ -60,6 +60,16 @@ The handwritten image and acknowledgement are not a certificate-backed electroni
 
 The application supports recurring administrative forms, document reading and touch-based signature collection in social care. Reusable placement reduces repeated setup without implying a measured time saving. See the [workflow and operational impact case study](docs/BUSINESS-IMPACT.md) for a representative process and evaluation criteria.
 
+## Screenshots
+
+These are real application screens captured on a Zebra TC22 with a fictional demonstration PDF. Tap an image for a full-size view. No service-user or customer document is shown.
+
+| Home | Framing | Saved profile |
+| --- | --- | --- |
+| <a href="docs/screenshots/home.png"><img src="docs/screenshots/home.png" alt="Social Sign home screen" width="180"></a> | <a href="docs/screenshots/framing.png"><img src="docs/screenshots/framing.png" alt="PDF signature zone framing" width="180"></a> | <a href="docs/screenshots/profiles.png"><img src="docs/screenshots/profiles.png" alt="Reusable framing profile" width="180"></a> |
+| **Document reading** | **Signature pad** | **Signed document actions** |
+| <a href="docs/screenshots/reading.png"><img src="docs/screenshots/reading.png" alt="Full-screen PDF reading" width="180"></a> | <a href="docs/screenshots/signature.png"><img src="docs/screenshots/signature.png" alt="Reading acknowledgement and signature pad" width="180"></a> | <a href="docs/screenshots/signed-documents.png"><img src="docs/screenshots/signed-documents.png" alt="Signed PDF preview, share, print and save actions" width="180"></a> |
+
 ## Project status and availability
 
 **Functional application; this repository is a documentation showcase, not a software distribution.** Source code, installers, executable builds, secrets and customer documents are not published here. No software license or permission to use the underlying application is granted by this showcase.
