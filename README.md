@@ -14,6 +14,8 @@ Social Sign is a document-oriented application designed to simplify signature co
 - Support for recurring document layouts through configurable templates.
 - Signature area configuration for document-based processes.
 - Designed around the operational needs of social care professionals.
+- Document framing and configurable signature placement.
+- Workflow design for service-user and professional signatures.
 
 ## Use Cases
 
@@ -25,9 +27,23 @@ Social Sign is a document-oriented application designed to simplify signature co
 
 The solution combines document handling, reusable layout configuration and a signature collection interface. Detailed implementation and deployment documentation are not included in this public repository.
 
+Document preparation, signature placement and capture are treated as distinct workflow steps. Reusable templates and name-based placement rules are part of the design being refined.
+
+```mermaid
+flowchart LR
+    D[Document] --> P[Signature area preparation]
+    T[Template] -.-> P
+    P --> S[Signature workflow]
+    S --> O[Signed document]
+```
+
 ## Technology Stack
 
 Document processing, signature capture, application development and workflow automation.
+
+## Engineering Focus
+
+Document workflow digitization, reusable layouts and accessibility for non-technical professionals. No claim is made regarding qualified electronic signatures or regulatory certification.
 
 ## Screenshots & Demonstrations
 
@@ -35,7 +51,9 @@ Visual demonstrations and screenshots will be added as the public documentation 
 
 ## Project Status
 
-This repository presents the project for professional portfolio and documentation purposes. It does not contain application source code, installers or downloadable builds. The description reflects the project's intended scope and is not a guarantee of production readiness or compatibility.
+**Functional application. Reusable template and signature-area workflow enhancements are under continued development.**
+
+This repository is a public documentation showcase, not a software distribution. Source code, installers and downloadable builds are not included. Functional status does not imply universal hardware compatibility or independent certification.
 
 ## Roadmap
 
