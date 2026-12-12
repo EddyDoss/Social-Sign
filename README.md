@@ -39,11 +39,26 @@ flowchart LR
 
 ## Technology Stack
 
-Document processing, signature capture, application development and workflow automation.
+Native Android, PDF processing, signature capture, SHA-256 document integrity checks and Android document-provider access (reviewed version 1.7).
 
 ## Engineering Focus
 
 Document workflow digitization, reusable layouts and accessibility for non-technical professionals. No claim is made regarding qualified electronic signatures or regulatory certification.
+
+### Implementation details
+
+A prior static review of version 1.7 identified the following Android document-processing capabilities.
+
+- **PDF handling:** multipage document reading, signature placement and export with page rotation handling.
+- **Signature rendering:** transparent signature images are placed in the document while preserving the original text and pagination rather than rasterizing every page.
+- **Integrity checks:** SHA-256 hashing and comparative rereading of exported PDFs were identified in the reviewed revision.
+- **Document access:** Android's system document picker supports available document providers, including OneDrive or SharePoint where exposed on the device. This is not a direct Microsoft Graph integration.
+- **Local handling:** temporary working documents use Android application storage; the reviewed workflow cleans up working copies when the session closes.
+- **Workflow:** service-user and professional signature areas, reusable layouts, attestation, refusal and postponement handling, and printing were present in the reviewed version.
+
+### Validation boundaries
+
+The prior review identified limitations in print page selection and persistent evidence for attestation, refusal and postponement events. A SHA-256 digest is an integrity mechanism, not a digital certificate or proof of signer identity. The reviewed revision does not establish a certified audit trail, qualified signature status or regulatory compliance. These distinctions remain important before organizational deployment.
 
 ## Operational Value
 
