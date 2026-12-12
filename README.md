@@ -45,6 +45,16 @@ Document processing, signature capture, application development and workflow aut
 
 Document workflow digitization, reusable layouts and accessibility for non-technical professionals. No claim is made regarding qualified electronic signatures or regulatory certification.
 
+## Operational Value
+
+Recurring documents in social care organizations can involve repetitive preparation, reading and signature collection. A document-centered digital workflow can simplify these steps.
+
+- Supports the transition from paper-based forms to digital documents.
+- More consistent preparation of recurring signature layouts.
+- Reading and signing documents on suitable touch devices.
+
+See the [workflow and operational impact case study](docs/BUSINESS-IMPACT.md) for a representative workflow, process diagrams, limitations and evaluation criteria.
+
 ## Screenshots & Demonstrations
 
 Visual demonstrations and screenshots will be added as the public documentation evolves.
