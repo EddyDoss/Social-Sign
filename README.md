@@ -1,92 +1,68 @@
 # Social Sign
 
-> Digital document management and signature solution for social care organizations.
+> PDF preparation and handwritten signature workflow for social care organizations.
 
-**Repository status:** Public project showcase · Documentation only
+**Repository status:** Public project showcase · Documentation only  
+**Reviewed implementation:** Local Android application version 1.10 (static source review).
 
 ## Overview
 
-Social Sign is a document-oriented application designed to simplify signature collection workflows in social care and human services organizations. It focuses on making recurring administrative document processes easier for professionals and service users.
+Social Sign helps social care professionals prepare recurring documents, present them for reading, collect service-user and professional signatures, and export signed PDFs. The interface is designed for phone and tablet use, including portrait and landscape layouts.
 
-## Key Features
+## Operational features in version 1.10
 
-- Document-oriented signature workflow.
-- Support for recurring document layouts through configurable templates.
-- Signature area configuration for document-based processes.
-- Designed around the operational needs of social care professionals.
-- Document framing and configurable signature placement.
-- Workflow design for service-user and professional signatures.
+- Import one or more PDFs through Android's system document picker. Files exposed by a provider such as OneDrive or SharePoint can be selected when that provider is available on the device.
+- Select documents directly in the **Documents in progress** list. Actions adapt to the selected document states: frame, sign, preview, share, print, save or remove.
+- Place and resize page-relative signature zones for the service user or professional. Multiple zones and pages are supported.
+- Save reusable framing profiles. An optional case-insensitive substring rule applies a unique, page-compatible profile during import; the longest matching rule takes priority. A profile can also be chosen manually regardless of the filename. Different page dimensions prompt a placement check during manual application.
+- Present a full-screen, zoomable PDF. The reader advances to a signature pad with a reading acknowledgement on the same screen. Each configured zone is signed separately; refusal and postponement are available.
+- Append transparent handwritten images to the PDF without rasterizing its pages. The PDF engine accounts for page rotation and rejects PDFs that already contain a digital signature dictionary.
+- Return to the document list after signing. Preview signed output, share it through Android, print it, or save it through a document provider. A single PDF uses **Create document**; multiple PDFs use a selected folder.
+- Reread each saved PDF and compare its SHA-256 digest with the local signed copy. Only a verified save removes the working copy from the list; failures leave it available. Removing a document or ending the workflow deletes application-managed copies, not the original import or an already exported PDF.
 
-## Use Cases
+## Technology and architecture
 
-- Administrative document workflows in social care settings.
-- Recurring forms and signature collection.
-- Reducing repetitive document preparation.
+| Area | Reviewed implementation |
+| --- | --- |
+| Platform | Native Android, Kotlin 2.2.20, Android Gradle Plugin 8.13.0, Java 17 target; minimum API 26, target/compile API 35 |
+| Interface | Programmatic Android views in a single `MainActivity`; dedicated views for PDF zoom, zone placement and the signature pad; system-bar insets and orientation handling |
+| PDF | Android `PdfRenderer` for preview; `pdfbox-android` 2.0.27.0 for image placement and multi-document print merging |
+| State and files | JSON document/profile metadata in private `SharedPreferences`; imported and signed working PDFs in application-private storage; background single-thread executor for file work |
+| Android integration | Storage Access Framework `content://` URIs, `FileProvider` sharing, `PrintManager` printing |
 
-## Technical Architecture
-
-The solution combines document handling, reusable layout configuration and a signature collection interface. Detailed implementation and deployment documentation are not included in this public repository.
-
-Document preparation, signature placement and capture are treated as distinct workflow steps. Reusable templates and name-based placement rules are part of the design being refined.
+The workflow is local: document provider → private working copy → framing profile and zones → reading and signatures → signed PDF → share, print or verified export. Profiles persist after working documents are cleared. Legacy saved frames are migrated into profiles without a filename rule.
 
 ```mermaid
 flowchart LR
-    D[Document] --> P[Signature area preparation]
-    T[Template] -.-> P
-    P --> S[Signature workflow]
-    S --> O[Signed document]
+    A[Android document provider] --> B[Private PDF copy]
+    P[Reusable framing profile] --> B
+    B --> C[Read and sign each zone]
+    C --> D[Signed PDF]
+    D --> E[Preview / share / print]
+    D --> F[Provider export + SHA-256 reread]
 ```
 
-## Technology Stack
+## Protocols and engineering choices
 
-Native Android, PDF processing, signature capture, SHA-256 document integrity checks and Android document-provider access (reviewed version 1.7).
+Android's Storage Access Framework provides import and export access; Social Sign has no direct Microsoft Graph or OneDrive API integration. Android share intents expose temporary read access to selected PDFs through `FileProvider`. Printing uses the installed Android print service. SHA-256 verifies that an exported copy matches the local signed file; it does not authenticate the signer.
 
-## Engineering Focus
+This architecture addresses repetitive placement on recurring forms, keeps document reading in the signing flow, preserves existing PDF text and pagination, and prevents an unverified export from silently clearing the working document.
 
-Document workflow digitization, reusable layouts and accessibility for non-technical professionals. No claim is made regarding qualified electronic signatures or regulatory certification.
+## Validation boundaries and planned work
 
-### Implementation details
+The described capabilities are present in the reviewed source; this documentation does not claim independent hardware qualification or regulatory certification. DOCX conversion is not built in: convert DOCX to PDF before import. Cloud-provider visibility, writing and printing depend on installed Android providers and services. The current print adapter writes the complete selected PDF or merged PDFs even if a print service requests a page subset.
 
-A prior static review of version 1.7 identified the following Android document-processing capabilities.
+The handwritten image and acknowledgement are not a certificate-backed electronic signature or a certified audit trail. The application does not independently prove signer identity or persist a separate evidentiary record for acknowledgement, refusal or postponement. Organizational privacy, retention and legal requirements need their own assessment.
 
-- **PDF handling:** multipage document reading, signature placement and export with page rotation handling.
-- **Signature rendering:** transparent signature images are placed in the document while preserving the original text and pagination rather than rasterizing every page.
-- **Integrity checks:** SHA-256 hashing and comparative rereading of exported PDFs were identified in the reviewed revision.
-- **Document access:** Android's system document picker supports available document providers, including OneDrive or SharePoint where exposed on the device. This is not a direct Microsoft Graph integration.
-- **Local handling:** temporary working documents use Android application storage; the reviewed workflow cleans up working copies when the session closes.
-- **Workflow:** service-user and professional signature areas, reusable layouts, attestation, refusal and postponement handling, and printing were present in the reviewed version.
+**Experimental or future scope:** integrated DOCX conversion, direct cloud API synchronization, broader device/provider qualification and regulated-signature workflows are not operational features of version 1.10.
 
-### Validation boundaries
+## Operational value and use cases
 
-The prior review identified limitations in print page selection and persistent evidence for attestation, refusal and postponement events. A SHA-256 digest is an integrity mechanism, not a digital certificate or proof of signer identity. The reviewed revision does not establish a certified audit trail, qualified signature status or regulatory compliance. These distinctions remain important before organizational deployment.
+The application supports recurring administrative forms, document reading and touch-based signature collection in social care. Reusable placement reduces repeated setup without implying a measured time saving. See the [workflow and operational impact case study](docs/BUSINESS-IMPACT.md) for a representative process and evaluation criteria.
 
-## Operational Value
+## Project status and availability
 
-Recurring documents in social care organizations can involve repetitive preparation, reading and signature collection. A document-centered digital workflow can simplify these steps.
-
-- Supports the transition from paper-based forms to digital documents.
-- More consistent preparation of recurring signature layouts.
-- Reading and signing documents on suitable touch devices.
-
-See the [workflow and operational impact case study](docs/BUSINESS-IMPACT.md) for a representative workflow, process diagrams, limitations and evaluation criteria.
-
-## Screenshots & Demonstrations
-
-Visual demonstrations and screenshots will be added as the public documentation evolves.
-
-## Project Status
-
-**Functional application. Reusable template and signature-area workflow enhancements are under continued development.**
-
-This repository is a public documentation showcase, not a software distribution. Source code, installers and downloadable builds are not included. Functional status does not imply universal hardware compatibility or independent certification.
-
-## Roadmap
-
-Refine template management, support multiple signature areas and document privacy, accessibility and security requirements. Legal qualification of signatures and regulatory compliance are not claimed here.
-
-## Availability & Licensing
-
-The application source code and binaries are not distributed through this repository. No software license or permission to use the underlying application is granted by this showcase.
+**Functional application; this repository is a documentation showcase, not a software distribution.** Source code, installers, executable builds, secrets and customer documents are not published here. No software license or permission to use the underlying application is granted by this showcase.
 
 ## Author
 
